@@ -1,0 +1,6 @@
+/* ===================================================
+   CHARTS — Tactical Biometrics Lab theme
+=================================================== */
+
+canvas { max-height: 280px; }
+.chart-card canvas { width: 100% !important; }
