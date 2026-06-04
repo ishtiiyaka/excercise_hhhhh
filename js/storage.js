@@ -11,7 +11,6 @@ const DB_KEYS = {
   PRS:         'lf_prs',
   PROGRESSION: 'lf_progression',  // { exerciseId: { weight, lastReps:[] } }
   WEIGHT_LOG:  'lf_weightlog',     // [{ date, exerciseId, sets:[{reps,weight,done}] }]
-  FRIDAY_WEEK: 'lf_friday_week',   // which workout (A|B) Friday is on
 };
 
 /* ─── Workouts ─────────────────────────────────── */
@@ -56,10 +55,10 @@ function saveProfile(profile) {
 function getTargets() {
   const defaults = {
     strength: 3,   // sessions/week
-    zone2: 150,    // min/week
-    hiit: 75,      // min/week
-    mobility: 133, // min/week (19/day)
-    balance: 35,   // min/week (5/day)
+    zone2: 80,     // min/week (45 Tue + 35 Sun)
+    hiit: 76,      // min/week (38 Thu + 38 Sat)
+    mobility: 91,  // min/week (13/day)
+    balance: 70,   // min/week (10/day)
   };
   try {
     const stored = JSON.parse(localStorage.getItem(DB_KEYS.TARGETS) || '{}');
@@ -187,17 +186,6 @@ function getWeightLogForExercise(exerciseId, limit = 10) {
     .slice(0, limit);
 }
 
-/* ─── Friday Workout Alternation (A/B) ─────────── */
-function getFridayWorkout() {
-  return localStorage.getItem(DB_KEYS.FRIDAY_WEEK) || 'A';
-}
-
-function toggleFridayWorkout() {
-  const current = getFridayWorkout();
-  const next    = current === 'A' ? 'B' : 'A';
-  localStorage.setItem(DB_KEYS.FRIDAY_WEEK, next);
-  return next;
-}
 
 /* ─── Stats helpers ────────────────────────────── */
 function getStreak() {
@@ -312,7 +300,6 @@ function exportAllData() {
     prs:         getPRs(),
     progression: getProgressionState(),
     weightLog:   getWeightLog(),
-    fridayWeek:  getFridayWorkout(),
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url  = URL.createObjectURL(blob);
@@ -332,7 +319,6 @@ function importData(jsonStr) {
     if (data.prs)         localStorage.setItem(DB_KEYS.PRS,         JSON.stringify(data.prs));
     if (data.progression) localStorage.setItem(DB_KEYS.PROGRESSION, JSON.stringify(data.progression));
     if (data.weightLog)   localStorage.setItem(DB_KEYS.WEIGHT_LOG,  JSON.stringify(data.weightLog));
-    if (data.fridayWeek)  localStorage.setItem(DB_KEYS.FRIDAY_WEEK, data.fridayWeek);
     return true;
   } catch (e) {
     console.error('Import failed:', e);

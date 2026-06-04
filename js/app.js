@@ -376,7 +376,7 @@ function initStrengthSession(session, idx, key) {
   if (!body) return;
 
   /* Determine workout variant (A/B) */
-  const workout = session.workout === 'AB' ? getFridayWorkout() : (session.workout || 'A');
+  const workout = session.workout || 'A';
   const exercises = getExercisesByWorkout(workout);
 
   /* Init sets state */
@@ -775,7 +775,7 @@ function initZone2Session(session, idx, key) {
         </div>
         <div class="zone2-target-item">
           <div class="zone2-target-label">Target HR</div>
-          <div class="zone2-target-val">115–130 BPM</div>
+          <div class="zone2-target-val">117–137 BPM</div>
         </div>
         <div class="zone2-target-item">
           <div class="zone2-target-label">Intensity</div>
@@ -998,7 +998,6 @@ function completeTodaySession(key, idx, pillar, workout) {
       }
     }
     /* Toggle Friday workout if applicable */
-    if (workout === 'AB') toggleFridayWorkout();
   }
 
   const wo = {
